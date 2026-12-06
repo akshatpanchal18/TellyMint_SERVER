@@ -40,6 +40,21 @@ model Session {
     expiresAt   DateTime
     is_expired  Boolean  @default(false)
 
+    deviceName String?
+    lastUsedAt DateTime @default(now())
+
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
+
+    @@index([user_id])
+    @@index([expiresAt])
+}
+
+// DB-backed rate limiter (no Redis needed)
+model RateLimit {
+    key     String   @id
+    count   Int
+    resetAt DateTime
+
+    @@index([resetAt])
 }
